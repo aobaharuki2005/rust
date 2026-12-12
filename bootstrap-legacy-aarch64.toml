@@ -19,6 +19,7 @@ cargo-native-static = true
 
 [llvm]
 download-ci-llvm = false
+targets = "AArch64;X86"
 
 [rust]
 channel = "dev"
