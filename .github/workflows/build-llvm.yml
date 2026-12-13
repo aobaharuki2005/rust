@@ -31,13 +31,13 @@ jobs:
           git submodule update --depth 1 --init --recursive
 
           echo "========= BUILDING LLVM ========="
-          /usr/bin/python3 ./x.py build src/llvm-project
+          /usr/bin/python3 ./x.py build --stage 2 src/llvm-project
 
       - name: Zip built LLVM
-        run: zip -qr cached-llvm-21.zip build/aarch64-apple-darwin/llvm
+        run: zip -qr cached-llvm-22.zip build/aarch64-apple-darwin/llvm
 
       - name: Upload zipped LLVM
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with: 
           archive: false
-          path: ./cached-llvm-21.zip
+          path: ./cached-llvm-22.zip
