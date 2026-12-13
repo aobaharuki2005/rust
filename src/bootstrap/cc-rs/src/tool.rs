@@ -1,3 +1,4 @@
+use rustc_hash::FxHashMap;
 use crate::{
     command_helpers::{run_output, spawn, CargoOutput},
     run,
@@ -7,7 +8,6 @@ use crate::{
 use std::io::Read;
 use std::{
     borrow::Cow,
-    collections::HashMap,
     env,
     ffi::{OsStr, OsString},
     io::Write,
@@ -16,7 +16,7 @@ use std::{
     sync::RwLock,
 };
 
-pub(crate) type CompilerFamilyLookupCache = HashMap<Box<[Box<OsStr>]>, ToolFamily>;
+pub(crate) type CompilerFamilyLookupCache = FxHashMap<Box<[Box<OsStr>]>, ToolFamily>;
 
 /// Configuration used to represent an invocation of a C compiler.
 ///

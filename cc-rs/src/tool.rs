@@ -1,6 +1,6 @@
+use rustc_hash::FxHashMap;
 use std::{
     borrow::Cow,
-    collections::HashMap,
     env,
     ffi::{OsStr, OsString},
     io::Write,
@@ -16,7 +16,7 @@ use crate::{
     Error, ErrorKind, OutputKind,
 };
 
-pub(crate) type CompilerFamilyLookupCache = HashMap<Box<[Box<OsStr>]>, ToolFamily>;
+pub(crate) type CompilerFamilyLookupCache = FxHashMap<Box<[Box<OsStr>]>, ToolFamily>;
 
 /// Configuration used to represent an invocation of a C compiler.
 ///

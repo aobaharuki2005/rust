@@ -223,7 +223,7 @@
 #![warn(clippy::doc_markdown)]
 
 use std::borrow::Cow;
-use std::collections::HashMap;
+use rustc_hash::FxHashMap;
 use std::env;
 use std::ffi::{OsStr, OsString};
 use std::fmt::{self, Display};
@@ -274,11 +274,11 @@ type Env = Option<Arc<OsStr>>;
 
 #[derive(Debug, Default)]
 struct BuildCache {
-    env_cache: RwLock<HashMap<Box<str>, Env>>,
-    apple_sdk_root_cache: RwLock<HashMap<Box<str>, Arc<OsStr>>>,
-    apple_versions_cache: RwLock<HashMap<Box<str>, Arc<str>>>,
+    env_cache: RwLock<FxHashMap<Box<str>, Env>>,
+    apple_sdk_root_cache: RwLock<FxHashMap<Box<str>, Arc<OsStr>>>,
+    apple_versions_cache: RwLock<FxHashMap<Box<str>, Arc<str>>>,
     cached_compiler_family: RwLock<CompilerFamilyLookupCache>,
-    known_flag_support_status_cache: RwLock<HashMap<CompilerFlag, bool>>,
+    known_flag_support_status_cache: RwLock<FxHashMap<CompilerFlag, bool>>,
     target_info_parser: target::TargetInfoParser,
 }
 
