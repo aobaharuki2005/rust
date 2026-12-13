@@ -1,0 +1,43 @@
+name: Build LLVM
+
+on:
+  push:
+
+jobs:
+  build:
+    name: Build job
+    runs-on: macos-15
+    if: ${{ contains(github.event.head_commit.message, 'LLVMBUILD') }}
+    steps:
+      - name: Checkout code
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 100
+
+      - name: Select Xcode 16.0
+        run: sudo xcode-select -s /Applications/Xcode_16.app/Contents/Developer
+      
+      - name: Set necessary build env
+        run: |
+          echo "SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk" >> $GITHUB_ENV
+          echo "MACOSX_DEPLOYMENT_TARGET=10.7" >> $GITHUB_ENV
+          echo "MACOSX_STD_DEPLOYMENT_TARGET=10.7" >> $GITHUB_ENV
+          echo "LDFLAGS=-ld_classic" >> $GITHUB_ENV
+      
+      - name: Build LLVM
+        run: |
+          echo "========= FETCHING SUBMODULES =========="
+          git submodule update --depth 1 --init --recursive
+
+          echo "========= BUILDING LLVM ========="
+          /usr/bin/python3 ./x.py build src/llvm-project
+
+      - name: Zip built LLVM
+        run: zip -qr cached-llvm-21.zip build/aarch64-apple-darwin/llvm
+
+      - name: Upload zipped LLVM
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        with: 
+          archive: false
+          path: ./cached-llvm-21.zip
