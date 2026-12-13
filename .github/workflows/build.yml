@@ -39,7 +39,7 @@ jobs:
         run: |
           # aria2c -x4 https://github.com/aobaharuki2005/llvm-project-for-rust/releases/download/v22.1-patched/cached-llvm-22.zip
           pip install --quiet gdown
-          gdown --id "1afLeJck7Yfv6bBu7z4SohqoHZAdLT3HE" -O cached-llvm-22.zip
+          gdown -O cached-llvm-22.zip "1afLeJck7Yfv6bBu7z4SohqoHZAdLT3HE"
           ls -lh cached-llvm-22.zip
           unzip -q cached-llvm-22.zip
       
