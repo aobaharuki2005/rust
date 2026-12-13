@@ -35,10 +35,10 @@ jobs:
           aria2c -x4 https://github.com/aobaharuki2005/rust/releases/download/${{ env.RUST_BOOTSTRAP_VERSION }}-custom/${{ env.RUST_BOOTSTRAP_VERSION }}-custom-aarch64.zip
           unzip -q ${{ env.RUST_BOOTSTRAP_VERSION }}-custom-aarch64.zip
 
-      # - name: Manually bootstrapping custom LLVM (optional with care)
-      #   run: |
-      #     aria2c -x4 https://github.com/aobaharuki2005/llvm-project-for-rust/releases/download/v20.1-patched/cached-llvm-20.zip
-      #     unzip -q cached-llvm-20.zip
+      - name: Manually bootstrapping custom LLVM (optional with care)
+        run: |
+          aria2c -x4 https://github.com/aobaharuki2005/llvm-project-for-rust/releases/download/v21.1-patched/cached-llvm-21.zip
+          unzip -q cached-llvm-21.zip
       
       - name: Build and package (aarch64 host)
         run: |
@@ -59,9 +59,9 @@ jobs:
           cd build
           zip -qr ${{ env.RUST_VERSION }}-custom-aarch64.zip ./${{ env.RUST_VERSION }}-custom-aarch64
 
-      - name: Zip built LLVM
-        if: always()
-        run: zip -qr cached-llvm-21.zip build/aarch64-apple-darwin/llvm
+      # - name: Zip built LLVM
+      #   if: always()
+      #   run: zip -qr cached-llvm-21.zip build/aarch64-apple-darwin/llvm
 
       - name: Upload packaged Rust
         id: upload_packaged_rust
@@ -70,12 +70,12 @@ jobs:
           archive: false
           path: build/${{ env.RUST_VERSION }}-custom-aarch64.zip
 
-      - name: Upload zipped LLVM
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        if: always()
-        with: 
-          archive: false
-          path: ./cached-llvm-21.zip
+      # - name: Upload zipped LLVM
+      #   uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+      #   if: always()
+      #   with: 
+      #     archive: false
+      #     path: ./cached-llvm-21.zip
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
