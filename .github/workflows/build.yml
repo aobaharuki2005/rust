@@ -61,7 +61,7 @@ jobs:
 
       - name: Zip built LLVM
         if: always()
-        run: zip -qr cached-llvm-21.zip build
+        run: zip -qr cached-llvm-21.zip build/aarch64-apple-darwin/llvm
 
       - name: Upload packaged Rust
         id: upload_packaged_rust
