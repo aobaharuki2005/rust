@@ -1,0 +1,5 @@
+# Based on src/bootstrap/defaults/bootstrap.dists.toml
+
+[llvm]
+download-ci-llvm = false
+targets = "AArch64;X86"
