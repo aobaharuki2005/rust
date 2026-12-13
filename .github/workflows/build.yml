@@ -60,6 +60,7 @@ jobs:
           zip -qr ${{ env.RUST_VERSION }}-custom-aarch64.zip ./${{ env.RUST_VERSION }}-custom-aarch64
 
       - name: Zip built LLVM
+        if: always()
         run: zip -qr cached-llvm-21.zip build
 
       - name: Upload packaged Rust
@@ -71,6 +72,7 @@ jobs:
 
       - name: Upload zipped LLVM
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        if: always()
         with: 
           archive: false
           path: ./cached-llvm-21.zip
