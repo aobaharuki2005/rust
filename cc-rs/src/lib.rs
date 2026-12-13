@@ -3871,8 +3871,8 @@ impl Build {
                     let major = deployment_target.next().unwrap_or(0);
                     let minor = deployment_target.next().unwrap_or(0);
 
-                    // If below 10.9, we ignore it and let the SDK's target definitions handle it.
-                    if major == 10 && minor < 9 {
+                    // If below 10.7, we ignore it and let the SDK's target definitions handle it.
+                    if major == 10 && minor < 7 {
                         self.cargo_output.print_warning(&format_args!(
                             "macOS deployment target ({}) too low, it will be increased",
                             deployment_target_ver
