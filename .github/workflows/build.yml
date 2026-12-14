@@ -43,14 +43,14 @@ jobs:
           ls -lh cached-llvm-22.zip
           unzip -q cached-llvm-22.zip
       
-      - name: Build and package (aarch64 host)
+      - name: Build and package (x86_64 host)
         run: |
           echo "========= FETCHING SUBMODULES =========="
           git submodule update --depth 1 --init --recursive
 
-          echo "========= BUILDING RUSTC AND CARGO (aarch64) ========="
+          echo "========= BUILDING RUSTC AND CARGO (x86_64) ========="
           echo "********* Symlink the configuration ... ********"
-          ln -sf ./bootstrap-legacy-aarch64.toml ./bootstrap.toml
+          ln -sf ./bootstrap-legacy-x86_64.toml ./bootstrap.toml
           echo "********* Here is the build configuration: ********"
           cat ./bootstrap.toml
           echo "********* Starting to build *********"
@@ -60,14 +60,14 @@ jobs:
           echo "========= INSTALL AND PACKAGE ========="
           /usr/bin/python3 ./x.py install
           cd build
-          zip -qr ${{ env.RUST_VERSION }}-custom-aarch64.zip ./${{ env.RUST_VERSION }}-custom-aarch64
+          zip -qr ${{ env.RUST_VERSION }}-custom-x86_64.zip ./${{ env.RUST_VERSION }}-custom-x86_64
 
       - name: Upload packaged Rust
         id: upload_packaged_rust
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with: 
           archive: false
-          path: build/${{ env.RUST_VERSION }}-custom-aarch64.zip
+          path: build/${{ env.RUST_VERSION }}-custom-x86_64.zip
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
@@ -75,6 +75,6 @@ jobs:
           tag_name: ${{ env.RUST_VERSION }}-custom
           target_commitish: ${{ github.sha }} 
           name: ${{ env.RUST_VERSION }}-custom
-          files: build/${{ env.RUST_VERSION }}-custom-aarch64.zip
+          files: build/${{ env.RUST_VERSION }}-custom-x86_64.zip
           draft: false
           prerelease: false
