@@ -1,30 +1,28 @@
 # Based on src/bootstrap/defaults/bootstrap.dists.toml
 
 [build]
-host = [ "aarch64-apple-darwin" ]
-target = [ "aarch64-apple-darwin" ]
+host = [ "x86_64-apple-darwin" ]
+target = [ "x86_64-apple-darwin" ]
 docs = false
 extended = true
 
 ### In case of using custom built Rust, uncomment and modify these line
-rustc = "/tmp/bootstrap/1.77.2-custom-aarch64/bin/rustc"
-cargo = "/tmp/bootstrap/1.77.2-custom-aarch64/bin/cargo"
+# rustc = "/tmp/bootstrap/1.77.2-custom-x86_64/bin/rustc"
+# cargo = "/tmp/bootstrap/1.77.2-custom-x86_64/bin/cargo"
 
 submodules = false
 tools = [ "cargo" ]
 cargo-native-static = true
 
-# 
-[target.aarch64-apple-darwin]
-# llvm-config = "build/aarch64-apple-darwin/llvm/bin/llvm-config"
+# [target.x86_64-apple-darwin]
+# llvm-config = "build/x86_64-apple-darwin/llvm/bin/llvm-config"
+
 [llvm]
 download-ci-llvm = false
 # libzstd = false
 static-libstdcpp = true
-# targets = "X86"
-targets = "X86;AArch64"
+targets = "X86"
 experimental-targets = ""
-
 
 [rust]
 channel = "dev"
@@ -32,5 +30,5 @@ optimize = "s"
 codegen-tests = false
 
 [install]
-prefix = "build/1.78.0-custom-aarch64"
+prefix = "build/1.78.0-custom-x86_64"
 sysconfdir = "etc"
