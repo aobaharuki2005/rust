@@ -6,7 +6,8 @@ on:
 jobs:
   job0_buildjob:
     name: Build job
-    runs-on: macos-15
+    runs-on: macos-15-intel
+    if: ${{ contains(github.event.head_commit.message, 'RUSTBUILD') }}
     steps:
       - name: Checkout code
         id: checkout
